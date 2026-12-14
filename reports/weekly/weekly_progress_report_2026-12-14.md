@@ -6,7 +6,7 @@
 | Reporting period | December 8–14, 2026 |
 | Report ID | WPR-2026-12-14 |
 | Prepared by | Haven't.ai Construction Operations Manager Sub-Agent |
-| Prepared at | December 14, 2026, 14:15 UTC |
+| Prepared at | December 14, 2026, 14:15 UTC (consolidated 14:25 UTC) |
 | Distribution | NoblePort Executive Team, Project Managers, Field Supervisors |
 | Report classification | Operational-control report with data-quality and follow-through escalation |
 | Human review | Not reviewed or approved by a human as of this report |
@@ -20,10 +20,10 @@
 | Dimension | Status on December 14, 2026 |
 | :--- | :--- |
 | Platform verification | 31 of 31 tests passed; 3 of 3 runtime endpoints returned HTTP 200 |
-| Delivery activity | 0 commits and 0 CI runs this week; 3 pull requests open 146–219 days, all mergeable with passing checks |
+| Delivery activity | 0 commits and 0 code-verification CI runs this week; report-publication run 49307715482 succeeded; 3 pull requests open 146–219 days, all mergeable with passing checks |
 | Portfolio data | 175 days old; project and financial performance not rated for this week |
 | Permit data | 267 days old and simulated; permit P-1034 has had no disposition for 179 days |
-| Control follow-through | 0 of 5 substantive acceptance criteria from December 7 met; December 11 source-pack deadline missed |
+| Control follow-through | 0 of 5 substantive acceptance criteria from December 7 met; criterion 6 (CI and endpoint snapshots) met; December 11 source-pack deadline missed |
 | Reporting cadence | Second consecutive on-time report (7-day interval); 7 of 10 intervals at the 7-day standard |
 | Next report | December 21, 2026 |
 
@@ -54,9 +54,9 @@ The table shows the same split as last week, now seven days wider. Six data clas
 
 ## 1. Executive Summary
 
-The week ending December 14, 2026 is the second consecutive on-time reporting cycle since the cadence was restored on December 7, but it is not a week of operational progress. The platform layer remained stable: the API started cleanly, all three operational endpoints returned HTTP 200, and the full test suite passed (31 of 31 tests). The construction-operations layer did not move. There were no commits, no CI runs, no source pack, no project update, no permit disposition, and no financial export. Every operational measure in this report is exactly seven days older than it was in WPR-2026-12-07 (Section 2.5).
+The week ending December 14, 2026 is the second consecutive on-time reporting cycle since the cadence was restored on December 7, but it is not a week of operational progress. The platform layer remained stable: the API started cleanly, all three operational endpoints returned HTTP 200, and the full test suite passed (31 of 31 tests). The construction-operations layer did not move. There were no commits, no code-verification CI runs, no source pack, no project update, no permit disposition, and no financial export. Every operational measure in this report is exactly seven days older than it was in WPR-2026-12-07 (Section 2.5).
 
-The central finding is a follow-through gap. WPR-2026-12-07 set six acceptance criteria and assigned the weekly source pack a December 11 due date. As of this report, 0 of the 5 substantive criteria are met. Criterion 6 — a CI run plus runtime endpoint snapshots — is partial: the snapshots are attached to this report, and the report commit will trigger CI. The December 11 deadline passed without a commit, a source pack, or a GitHub issue. The recommendation-to-action loop is not closing, and a second week of management reporting is therefore based on the same 175-day-old baseline.
+The central finding is a follow-through gap. WPR-2026-12-07 set six acceptance criteria and assigned the weekly source pack a December 11 due date. As of this report, 0 of the 5 substantive criteria are met. Criterion 6 — a CI run plus runtime endpoint snapshots — is met: the snapshots are attached to this report, and CI run 49307715482 succeeded on the initial report commit. The December 11 deadline passed without a commit, a source pack, or a GitHub issue. The recommendation-to-action loop is not closing, and a second week of management reporting is therefore based on the same 175-day-old baseline.
 
 The platform is not the constraint. The test suite is green, all three endpoints respond, and all three open pull requests are `MERGEABLE`/`CLEAN` with passing build and governance checks. The constraint is operating discipline: data refresh, permit follow-up, closeout evidence, and human decisions on pull requests. A green platform does not imply healthy projects, healthy cash flow, or compliant permits; it means the tooling that should record those outcomes is functioning.
 
@@ -74,7 +74,7 @@ The platform is not the constraint. The test suite is green, all three endpoints
 | :--- | :--- | :--- |
 | Code integrity | 31 of 31 tests pass; CI last 10 runs all successful | **GREEN** |
 | Runtime contract | 3 of 3 endpoints HTTP 200; database reachable; Redis disabled locally | **GREEN** (local verification only) |
-| Delivery pipeline | Zero commits and zero CI runs in the period; three mergeable PRs aged 146–219 days | **AMBER** |
+| Delivery pipeline | Zero commits and zero code-verification CI runs in the period; three mergeable PRs aged 146–219 days | **AMBER** |
 | Production operations | No production health, readiness, or telemetry export | **UNRATED** |
 | Project delivery | Five-project baseline dated June 22 (175 days) | **UNRATED** |
 | Financial performance | June 22 baseline only; revenue-ledger values inaccessible | **UNRATED** |
@@ -90,7 +90,7 @@ The overall rating is therefore **green at the platform layer, unrated at the op
 | :--- | ---: | :--- |
 | Commits to `main` | 0 | Last commit December 7 (`a2a6d6b`) |
 | Pull requests merged | 0 | Last merge November 14 (PR #5) |
-| CI workflow runs | 0 | Last run December 7 (run 47842103126) |
+| CI workflow runs | 1 | Report-publication run 49307715482 on December 14; last code-verification run December 7 (47842103126) |
 | Tests executed (local) | 31 | 31 passed, 0 failed |
 | Runtime endpoint checks | 3 | 3 of 3 returned HTTP 200 |
 | Weekly reports published | 1 | This report; second consecutive on-time cycle |
@@ -98,7 +98,7 @@ The overall rating is therefore **green at the platform layer, unrated at the op
 | New project, finance, safety, or quality records | 0 | No dated source located |
 | Source packs received | 0 | December 11 due date passed |
 | GitHub issues opened or closed | 0 | Ten December 7 recommendations remain untracked |
-| Acceptance criteria met | 0 of 5 substantive; 1 of 6 partial | See Section 7.1 |
+| Acceptance criteria met | 0 of 5 substantive; 1 of 6 procedural (CI run 49307715482) | See Section 7.1 |
 
 ---
 
@@ -244,7 +244,7 @@ The supervisor described in the repository README was started locally on Decembe
 
 | Monitoring control | Expected evidence | Current-week status | Recommended cadence |
 | :--- | :--- | :--- | :--- |
-| CI on `main` | Dated workflow run and conclusion | No run December 8–14; last success December 7 [11] | At least one verification run per week, including the weekly report commit |
+| CI on `main` | Dated workflow run and conclusion | No code-verification run December 8–14; report-publication run 49307715482 succeeded December 14; last code run December 7 [11] | At least one code-verification run per week, including the weekly report commit |
 | Pull-request review | Review decision and merge/close record | Three open PRs, 146–219 days, all mergeable with passing checks; no review decision | Review every open PR at least monthly; escalate beyond 30 days |
 | Issue intake | Open/closed issue register | No issues recorded; ten December 7 recommendations untracked | Use issues for every corrective action in this report |
 | Production telemetry | Dated `/health`, `/ready`, `/metrics/gates` export | Not available | Capture at the start of each reporting day and retain with the weekly report |
@@ -373,7 +373,7 @@ These are the only KPIs in this report with a current, dated actual. They measur
 | **System** | API liveness | HTTP 200 | HTTP 200 | MET |
 | **System** | Readiness (database) | `true` | `true` | MET |
 | **System** | CI success, last 10 runs | 100% | 100% | MET |
-| **System** | CI cadence | At least one run per week | 0 runs this week; last run 7 days ago | NOT MET |
+| **System** | CI cadence | At least one code-verification run per week | 0 code-verification runs; 1 report-publication run | NOT MET |
 | **Delivery** | Open pull-request age, maximum | 14 days | 219 days | NOT MET |
 | **Reporting** | Portfolio-source freshness | 7 days or less | 175 days | NOT MET |
 | **Reporting** | Permit-source freshness | 7 days or less | 267 days | NOT MET |
@@ -392,11 +392,12 @@ These are the only KPIs in this report with a current, dated actual. They measur
 | Pull-request decisions recorded | 3 of 3 | 0 of 3 | NOT MET |
 | Permit disposition recorded for P-1034 | 1 of 1 | 0 of 1 | NOT MET |
 | Project Alpha closeout evidence refreshed | 1 of 1 | 0 of 1 | NOT MET |
+| CI run and endpoint snapshots recorded | 1 of 1 | 1 of 1 | MET |
 | Weekly report published | 1 of 1 | 1 of 1 | MET |
 
 ### 6.4 KPI commentary
 
-The business KPI layer is **not reportable** for this week: ten of ten business metrics lack a current source. The system layer is strong on correctness (tests, liveness, readiness, CI success) and weak on cadence (no CI run, no commits). The control layer is the weakest: one of seven control KPIs met. This pattern is consistent with a platform that works when exercised but is not being exercised on a routine schedule, and with an operating rhythm that produces a report but not the data the report requires.
+The business KPI layer is **not reportable** for this week: ten of ten business metrics lack a current source. The system layer is strong on correctness (tests, liveness, readiness, CI success) and weak on cadence (no code-verification CI run, no commits). The control layer is the weakest: two of eight control KPIs met. This pattern is consistent with a platform that works when exercised but is not being exercised on a routine schedule, and with an operating rhythm that produces a report but not the data the report requires.
 
 ---
 
@@ -415,9 +416,9 @@ The business KPI layer is **not reportable** for this week: ten of ten business 
 | 7 | Restore read-only financial reporting access and export the `revenue.dashboard` view weekly | Dec 11 | **NOT MET** | Stripe HTTP 401; Supabase revenue project unreachable |
 | 8 | Complete the revenue-ledger go-live checklist with explicit human approval | Before first live invoice | **NOT STARTED** | Test mode; `TEST-0001` still listed for cleanup |
 | 9 | Record a merge-or-close decision for each open pull request | Dec 18 | **PENDING** | Due in 4 days; 3 open, all green, 0 decisions |
-| 10 | Add a scheduled weekly verification run and retain endpoint output with the report | Start with next report | **PARTIAL** | This report includes endpoint snapshots; CI is triggered by the report commit, but no scheduled run exists |
+| 10 | Add a scheduled weekly verification run and retain endpoint output with the report | Start with next report | **PARTIAL** | Endpoint snapshots attached; CI run 49307715482 succeeded on the report commit, but no scheduled run exists |
 
-Five recommendations are past due (items 2, 3, 4, 5, and 7). One is unstarted (item 8). Two are due December 18 (items 6 and 9). One is partial (item 10). One is met (item 1). The single success is the reporting cadence itself; the data and decisions that the report depends on did not follow.
+Five recommendations are past due (items 2, 3, 4, 5, and 7). One is unstarted (item 8). Two are due December 18 (items 6 and 9). One is met (item 1); one is partial (item 10). The single success is the reporting cadence itself; the report's own CI verification is procedural, and the data and decisions that the report depends on did not follow.
 
 ### 7.2 New and carried-forward challenges
 
@@ -432,7 +433,7 @@ Five recommendations are past due (items 2, 3, 4, 5, and 7). One is unstarted (i
 | High | Financial reporting access is not operational | Stripe read-only queries return HTTP 401; the Supabase revenue project is not reachable; ledger values cannot be reported | Restore read-only reporting credentials, confirm the revenue project reference, and export the `revenue.dashboard` view weekly | Finance Systems Lead | December 18 |
 | Medium | Revenue ledger remains in Stripe test mode 30 days after merge | Live invoicing is not authorized; premature activation would create compliance and reconciliation risk | Complete the go-live checklist with explicit human approval: live webhook, live restricted key, remove `TEST-0001`, test real approvals, verify the audit chain, reconcile the dashboard | Finance Systems Lead | Before first live invoice |
 | Medium | Three pull requests have aged 146–219 days; all are mergeable with passing checks | Planned improvements remain unmerged and the governance gate is not trustworthy | Record a merge-or-close decision for each PR; reconcile PR #4's gate against its passing governance check | Engineering Lead | December 18 |
-| Medium | CI has been idle for 7 days and gate metrics are empty | Production performance cannot be trended or alerted | Add a scheduled weekly verification run and retain `/health`, `/ready`, and `/metrics/gates` output with the report | Platform Operations Lead | December 21 |
+| Medium | No code-verification CI run for 7 days; gate metrics are empty | Production performance cannot be trended or alerted | Add a scheduled weekly verification run and retain `/health`, `/ready`, and `/metrics/gates` output with the report | Platform Operations Lead | December 21 |
 | Medium | Ten recommendations are not tracked as GitHub issues | There is no durable owner, due date, or closure evidence for corrective action | Open one issue per recommendation with owner, due date, and acceptance evidence; review the issue register weekly | Operations Manager | December 15 |
 | Medium | Reporting cadence is only two cycles old after a 133-day gap | A single missed cycle would return the record to its prior state | Name a primary publisher and a backup; enforce the Friday 12:00 ET cut-off; escalate a missed cycle to the owner | Operations Manager | December 21 |
 
@@ -505,7 +506,7 @@ The latest portfolio record placed Project Alpha in closeout at 99% complete and
 | 11 | Stripe reporting access | Read-only `GET /v1/balance` and `/v1/invoices` | HTTP 401; invalid API key | 2026-12-14 14:06 |
 | 12 | Supabase project access | Session connector `list_projects` | Only `nobleport-command` visible, status `INACTIVE`; revenue project not reachable | 2026-12-14 14:06 |
 | 13 | Reporting cadence | Repository report inventory | 11 reports in 2026; 7 of 10 intervals at 7 days; 2 consecutive on-time reports | 2026-12-14 14:07 |
-| 14 | CI run for this report | GitHub Actions on push of the initial report commit | Pending at report preparation; result recorded in the consolidation commit | 2026-12-14 14:15 |
+| 14 | CI run for this report | GitHub Actions on push of the initial report commit | Run 49307715482 completed successfully in 27 s (commit 4a8f567) | 2026-12-14 14:21 |
 
 ## Appendix B — Required weekly source pack
 
