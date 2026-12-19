@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobleport.systems/schemas/stephanie-run-provenance/v1.0.0.json",
+  "title": "Stephanie.ai Traceable Run Provenance Receipt",
+  "description": "Off-chain JSON receipt and on-chain hash-commitment schema proving that LIVE scorecard metrics came from a verified Stephanie.ai model deployment without exposing personal or project data on-chain.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "truth_label",
+    "model_identity",
+    "run_trace",
+    "metrics_bound",
+    "privacy_boundary",
+    "attestation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "truth_label": {
+      "type": "string",
+      "enum": [
+        "Verified",
+        "Capability-Layer",
+        "Human-Gated",
+        "Direction",
+        "Mixed-Staged",
+        "Modeled",
+        "Blocked"
+      ],
+      "description": "NoblePort Evidence Taxonomy v1.2.0 classification."
+    },
+    "model_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "model_weights_or_snapshot_digest",
+        "deployment_id",
+        "endpoint_sha256",
+        "hardware"
+      ],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "model_weights_or_snapshot_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "deployment_id": { "type": "string", "minLength": 1 },
+        "endpoint_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "SHA-256 digest of the canonical inference endpoint URL; avoids leaking private endpoints or tokens."
+        },
+        "hardware": { "type": "string", "minLength": 1 }
+      }
+    },
+    "run_trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "harness_version",
+        "harness_git_commit",
+        "started_at_et",
+        "completed_at_et",
+        "dataset_sha256",
+        "raw_log_sha256",
+        "request_count",
+        "error_count"
+      ],
+      "properties": {
+        "run_id": { "type": "string", "minLength": 1 },
+        "harness_version": { "type": "string", "minLength": 1 },
+        "harness_git_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "started_at_et": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}-0[45]:00$"
+        },
+        "completed_at_et": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}-0[45]:00$"
+        },
+        "dataset_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "raw_log_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "request_count": { "type": "integer", "minimum": 1 },
+        "error_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "metrics_bound": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "value", "measured_at"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "value": { "type": "number" },
+          "measured_at": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "privacy_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pii_redacted", "project_data_offchain", "onchain_payload_type"],
+      "properties": {
+        "pii_redacted": { "type": "boolean", "const": true },
+        "project_data_offchain": { "type": "boolean", "const": true },
+        "onchain_payload_type": {
+          "type": "string",
+          "const": "sha256-hash-commitment-only"
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_payload_sha256",
+        "ipfs_cid_v1",
+        "arweave_tx_id",
+        "arbitrum_anchor_tx",
+        "human_approver",
+        "approval_status"
+      ],
+      "properties": {
+        "canonical_payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ipfs_cid_v1": { "type": ["string", "null"] },
+        "arweave_tx_id": { "type": ["string", "null"] },
+        "arbitrum_anchor_tx": { "type": ["string", "null"] },
+        "human_approver": { "type": "string", "minLength": 1 },
+        "approval_status": {
+          "type": "string",
+          "enum": ["PENDING_HUMAN_APPROVAL", "APPROVED", "REJECTED"]
+        }
+      }
+    }
+  }
+}
