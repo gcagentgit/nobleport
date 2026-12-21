@@ -6,7 +6,7 @@
 | Reporting period | December 15–21, 2026 |
 | Report ID | WPR-2026-12-21 |
 | Prepared by | Haven't.ai Construction Operations Manager Sub-Agent |
-| Prepared at | December 21, 2026, 14:12 UTC |
+| Prepared at | December 21, 2026, 14:12 UTC (consolidated 14:12 UTC) |
 | Distribution | NoblePort Executive Team, Project Managers, Field Supervisors |
 | Report classification | Operational-control report with delivery-activity update and control-loop escalation |
 | Human review | Not reviewed or approved by a human as of this report |
@@ -553,7 +553,7 @@ One forward-looking note: the run-provenance schema in PR #6 — canonical SHA-2
 | 14 | Stripe reporting access | Read-only `GET /v1/balance` and `/v1/invoices`; credential prefix inspection | HTTP 401; "Invalid API Key provided: fb659ead…"; prefix not Stripe-format | 2026-12-21 14:05 |
 | 15 | Supabase project access | Session connector `list_projects` | Only `nobleport-command` visible, status `INACTIVE`; revenue project not reachable | 2026-12-21 14:05 |
 | 16 | Reporting cadence and ages | Date arithmetic against report inventory | 12 reports in 2026; 8 of 11 intervals at 7 days; 3 consecutive on-time; baseline ages corrected (Section 2.5) | 2026-12-21 14:06 |
-| 17 | CI run for this report | GitHub Actions on push of the initial report commit | Run pending verification of the initial report commit | 2026-12-21 14:1x |
+| 17 | CI run for this report | GitHub Actions on push of the initial report commit | Run 50818978829 completed successfully in 24 s (commit `d460e5f`) | 2026-12-21 14:11 |
 
 ## Appendix B — Required weekly source pack
 
