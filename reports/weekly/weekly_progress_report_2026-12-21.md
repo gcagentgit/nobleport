@@ -366,6 +366,25 @@ All 145 records still carry an issued date equal to the snapshot date, with only
 | Permit data provenance | Synthetic repository dataset identified | Segregate demonstration data from production reports and label every non-authoritative output; the PR #6 run-receipt pattern offers a template for recording each authority response with a digest and date [19] |
 | Coverage | 30 of 34 municipalities in a simulated run | Replace with an authoritative feed before reporting coverage as a KPI |
 
+### 5.5 Essex County live permit lane — REPORTED (addendum, 14:20 UTC)
+
+> Evidence class **REPORTED**: the figures below come from the run logs and commit history of the separate Essex permit-monitor workspace (tasks `66Ai8AQqXLBfmcmrk4GmLo` and `UnLF6xTUrsWLLxwxBhh7A2`). That workspace is not part of this repository, and this report did not re-execute its runs. Nothing here is a VERIFIED production figure.
+
+The live lane began sending owner alerts on December 17, 2026, at 18:36 UTC. It is a different data source from the synthetic register and demonstration snapshot in Sections 5.1–5.3 and does not replace them.
+
+| Run date | New permits | HIGH permits | Notes |
+| :--- | ---: | ---: | :--- |
+| Dec 17 (enablement, 18:36 UTC) | 53 | 4 | Four HIGH DMs and a catch-up digest accepted; state file grew from 834 to 1,623 records |
+| Dec 18 (14:15 UTC) | 20 | 5 | All five HIGH were in Lynn: 14 Hathaway St, 2–4 Mount Vernon St, and 150 Lynnway, Unit 609-II |
+| Dec 19 (12:49 UTC) | 25 | 0 | Digest built but left `PENDING_SEND` |
+| Dec 20 (12:05 UTC) | 0 | 0 | Finalize step exited 0; every digest marked `NONE_DUE` |
+
+The December 18–20 window produced 45 new permits and 5 HIGH alerts, so the four-day total is 98 new permits and 9 HIGH alerts. The December 18 run first removed 48 records already reported on December 17, which avoids duplicate alerts. The latest local commit (`790dc88`) is dated December 20. The workspace has 35 passing tests. Its finalize script refuses to send anything left in `PENDING_SEND`.
+
+Coverage remains partial. Eleven of 34 Essex County municipalities are live: Lynn, Nahant, Georgetown, Groveland, Hamilton, Merrimac, Newbury, Rowley, Topsfield, Wenham, and West Newbury. Twenty-three are `NOT_CONNECTED`, and none failed. Sixteen of the disconnected towns use OpenGov/ViewPoint Cloud portals behind a Turnstile challenge. Lawrence, Middleton, and Salisbury use Citizenserve. Ipswich uses PermitEyes, Lynnfield uses SimpliCITY, and Rockport uses CivicGov. Saugus has no municipal portal. The countywide new-permit count for the week is **UNKNOWN**, not zero. It should not be reported as a county total until the remaining portals are connected.
+
+Three owner decisions have been open since December 17: (1) whether to exclude inspection, certificate-of-occupancy, void, and street-opening permits from the alert stream; (2) who should receive digest email and from which sender address; (3) whether to add Slack, SMS, or webhook channels.
+
 ---
 
 ## 6. Key Performance Indicators
@@ -570,6 +589,38 @@ One forward-looking note: the run-provenance schema in PR #6 — canonical SHA-2
 | System | `/health`, `/ready`, `/metrics/gates`, test pass rate, CI status | Platform Operations Lead | Wednesday 12:00 ET (holiday-adjusted) |
 
 The due day is moved from Friday to Wednesday 12:00 ET for this cycle only, so that the pack for the December 28 report is assembled before the December 24–26 holiday closure. The Operations Manager should confirm the adjusted date when naming the publisher (Section 7.1, item 12).
+
+## Appendix C — Schedule governance and remediation-gate addendum
+
+> Evidence class **VERIFIED** (read-only checks run December 21, 2026, 14:00–14:10 UTC) and **REPORTED** (scorecard output reproduced from the committed verifier).
+
+### C.1 Weekly schedule configuration
+
+| Field | Observed value | Change from December 14 | Assessment |
+| :--- | :--- | :--- | :--- |
+| Schedule ID | `oFWRoDJNfv4grSJ8URujB1` | Unchanged | — |
+| Cron | `0 0 9 * * 1 America/New_York` (Mondays, 09:00 ET) | Unchanged | Meets the 7-day cadence |
+| Run mode | `full_auto` | Changed from `ask_user` | **Owner decision required** |
+| Connector accounts | `{}` (none) | Unchanged | Schedule has no connector scope |
+| Prompt scope | Generates this report only | Unchanged | Does not run `verify_gates.py`, open issues, or update the roadmap |
+
+The move from `ask_user` to `full_auto` matches the unattended delivery this report required. It also means the schedule will run without confirmation for any future prompt change, so the owner should confirm that this is intended. Because the prompt is report-only, the schedule keeps the cadence green while control follow-through stays red: the verifier's 0-of-7 result has to be reproduced by hand each week.
+
+### C.2 Remediation-gate scorecard (roadmap dated December 14)
+
+The December 14 roadmap set seven gates (G1 control owner; G2 action-issue tracking; G3 active branch rule; G4 second reviewer or a documented exception; G5 data ownership; G6 revenue-reporter migration; G7 export manifest). Its verifier is now committed at `reports/analysis/assets/verify_gates.py`, with its output in `reports/analysis/gate_scorecard_2026-12-21.json` and the roadmap at `reports/analysis/remediation_roadmap_2026-12-14.md`.
+
+| Result | Value |
+| :--- | :--- |
+| Gates passed | **0 of 7** |
+| Verifier exceptions | 0 (every check ran) |
+| Exit code | 1 (red) |
+| G1–G2 | No `reports/actions/CONTROL_OWNER.md`; 0 action issues |
+| G3–G4 | No active branch protection, ruleset, or required approval; 1 collaborator and no documented exception |
+| G5 | No data-ownership record |
+| G6–G7 | No `revenue_reporter` migration; no export manifest |
+
+These results were unchanged from December 14. The scorecard is reproducible: `python3 reports/analysis/assets/verify_gates.py` (read-only; requires `gh` to be authenticated).
 
 ## References
 
