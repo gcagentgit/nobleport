@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-21T14:10:43+00:00",
+  "repo": "gcagentgit/nobleport",
+  "passed": 0,
+  "exceptions": 0,
+  "total": 7,
+  "gates": [
+    {
+      "gate": "G1",
+      "name": "Incident ownership",
+      "status": "FAIL",
+      "detail": "missing reports/actions/CONTROL_OWNER.md"
+    },
+    {
+      "gate": "G2",
+      "name": "Action record",
+      "status": "FAIL",
+      "detail": "0 issues labeled 'action' with assignee and due date (0 closed, 0 issues total)"
+    },
+    {
+      "gate": "G3",
+      "name": "Merge protection",
+      "status": "FAIL",
+      "detail": "no active rule requires a PR, one approval, and the 'build' check"
+    },
+    {
+      "gate": "G4",
+      "name": "Independent review",
+      "status": "FAIL",
+      "detail": "1 human collaborator and no exception file"
+    },
+    {
+      "gate": "G5",
+      "name": "Revenue project ownership",
+      "status": "FAIL",
+      "detail": "missing revenue project ownership record"
+    },
+    {
+      "gate": "G6",
+      "name": "Least-privilege reporting",
+      "status": "FAIL",
+      "detail": "no revenue_reporter migration"
+    },
+    {
+      "gate": "G7",
+      "name": "Export validation",
+      "status": "FAIL",
+      "detail": "no revenue export manifest"
+    }
+  ]
+}
