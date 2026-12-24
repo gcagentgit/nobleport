@@ -364,13 +364,20 @@ class HermesGateway:
                 log.warning("[gateway] driver %s stop failed: %s", driver.name, e)
 
     # -- audit -----------------------------------------------------------
-    async def _emit_audit(self, event: dict[str, Any]) -> None:
+    async def _emit_audit(self, event: dict[str, Any]) -> bool:
+        """Emit an audit event; return False if the hook failed to record it.
+
+        Never raises, so ingress cannot crash. Callers about to do work that
+        must be audited first check the result and stop when it is False.
+        """
         if not self._audit:
-            return
+            return True
         try:
             await self._audit(event)
         except Exception as e:  # noqa: BLE001 - audit failure must not crash ingress
-            log.warning("[gateway] audit emit failed (non-fatal): %s", e)
+            log.error("[gateway] audit emit failed for %s: %s", event.get("kind"), e)
+            return False
+        return True
 
     def _audit_user_ref(self, msg: HermesMessage) -> dict[str, Any]:
         """Return an audit-safe reference to the sender — never raw phone PII."""
@@ -414,7 +421,13 @@ class HermesGateway:
                 ui_hints={"rejected": "write_not_permitted"},
             )
 
-        await self._emit_audit({"kind": "hermes.route", **audit_base})
+        # Audit-first: if the route cannot be recorded, Core must not run.
+        if not await self._emit_audit({"kind": "hermes.route", **audit_base}):
+            return HermesResponse(
+                text="We couldn't process that right now. Please try again shortly.",
+                success=False,
+                ui_hints={"rejected": "audit_unavailable"},
+            )
 
         request = CoreRequest(
             operator=identity,

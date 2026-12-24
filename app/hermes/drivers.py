@@ -168,6 +168,28 @@ class SlackDriver(HermesDriver):
             },
         )
 
+    async def handle_button_action(self, body: dict[str, Any]) -> Optional[HermesResponse]:
+        """Route a button click under the same allowlists as a message.
+
+        Returns ``None`` when the click comes from a disallowed team or channel.
+        """
+        channel_id = (body.get("channel") or {}).get("id") or ""
+        team_id = (body.get("team") or {}).get("id") or ""
+        ctx = {
+            "channel": channel_id,
+            # Interaction payloads carry no channel_type; DM ids start with "D".
+            "channel_type": "im" if channel_id.startswith("D") else "",
+            "team": team_id,
+        }
+        if not self._is_allowed(ctx):
+            log.info("[slack] ignoring button action from disallowed team/channel")
+            return None
+        action = (body.get("actions") or [{}])[0]
+        intent, _, req_id = (action.get("value", "") or "").partition("|")
+        return await self._route(
+            (body.get("user") or {}).get("id", ""), f"{intent} {req_id}".strip(), ctx
+        )
+
     async def _route(self, slack_user_id: str, text: str, ctx: dict[str, Any]) -> HermesResponse:
         if not self._gateway:
             return HermesResponse(text="Gateway not started.", success=False)
@@ -221,14 +243,9 @@ class SlackDriver(HermesDriver):
         @app.action("hermes_action")
         async def on_button(ack, body, respond):
             await ack()
-            action = (body.get("actions") or [{}])[0]
-            intent, _, req_id = (action.get("value", "") or "").partition("|")
-            resp = await self._route(
-                body.get("user", {}).get("id", ""),
-                f"{intent} {req_id}".strip(),
-                {"channel": (body.get("channel") or {}).get("id"), "team": body.get("team", {}).get("id")},
-            )
-            await respond(resp.text)
+            resp = await self.handle_button_action(body)
+            if resp is not None:
+                await respond(resp.text)
 
     async def _send_via_say(self, say: Any, response: HermesResponse) -> None:  # pragma: no cover
         blocks = slack_blocks(response)

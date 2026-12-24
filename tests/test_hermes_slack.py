@@ -144,3 +144,34 @@ def test_slack_blocks_render_and_escape():
 
 def test_slack_blocks_empty_without_buttons():
     assert slack_blocks(HermesResponse(text="hi")) == []
+
+
+def _click(channel, team="T_OK", user="U_OWNER"):
+    return {
+        "channel": {"id": channel},
+        "team": {"id": team},
+        "user": {"id": user},
+        "actions": [{"value": "approve|7"}],
+    }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "kwargs,channel,team,allowed",
+    [
+        ({}, "D1", "T_OK", True),
+        ({}, "C1", "T_OK", False),
+        ({"allowed_channel_ids": {"C_OK"}}, "C_OK", "T_OK", True),
+        ({"allowed_channel_ids": {"C_OK"}}, "C_NO", "T_OK", False),
+        ({"allowed_team_ids": {"T_OK"}}, "D1", "T_OK", True),
+        ({"allowed_team_ids": {"T_OK"}}, "D1", "T_BAD", False),
+    ],
+)
+async def test_button_actions_use_allowlists(kwargs, channel, team, allowed):
+    core = RecordingCore()
+    ops = OperatorRegistry()
+    ops.bind("slack", "U_OWNER", OperatorIdentity("owner", role="Owner"))
+    d = await _started(SlackDriver("xoxb", "xapp", **kwargs), _gateway(core, ops))
+    resp = await d.handle_button_action(_click(channel, team))
+    assert (resp is not None) is allowed
+    assert [c.text for c in core.calls] == (["approve 7"] if allowed else [])

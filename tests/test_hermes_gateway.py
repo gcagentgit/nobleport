@@ -119,3 +119,36 @@ async def test_local_echo_core_is_read_only_safe():
     resp = await gw.receive(HermesMessage(channel="web", channel_user_id="s", raw_text="help"))
     assert resp.success is True
     assert "non-production" in resp.text.lower()
+
+
+@pytest.mark.asyncio
+async def test_route_audit_failure_blocks_dispatch():
+    async def broken_audit(event):
+        raise RuntimeError("audit db down")
+
+    core = RecordingCore()
+    ops = OperatorRegistry()
+    ops.bind("slack", "U1", OperatorIdentity("michael", role="Owner"))
+    gw = HermesGateway(core=core, operators=ops, audit_hook=broken_audit)
+    for text in ("approve 5", "status"):
+        resp = await gw.receive(
+            HermesMessage(channel="slack", channel_user_id="U1", raw_text=text)
+        )
+        assert resp.success is False
+        assert "audit db down" not in resp.text
+    assert core.calls == []
+
+
+@pytest.mark.asyncio
+async def test_core_error_audit_failure_is_contained():
+    class Boom:
+        async def handle(self, request):
+            raise RuntimeError("kaboom")
+
+    async def flaky_audit(event):
+        if event["kind"] == "hermes.core_error":
+            raise RuntimeError("audit db down")
+
+    gw = HermesGateway(core=Boom(), audit_hook=flaky_audit)
+    resp = await gw.receive(HermesMessage(channel="web", channel_user_id="s", raw_text="status"))
+    assert resp.success is False
