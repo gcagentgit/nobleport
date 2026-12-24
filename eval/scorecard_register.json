@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1.0",
+  "register_name": "Stephanie.ai Model & Operations Scorecard Register",
+  "evidence_label": "Mixed-Staged",
+  "owner": "Michael F. O'Rourke (Human Approval Authority)",
+  "orchestrator": "Stephanie.ai",
+  "updated_at_et": "2026-12-19T02:45:00-05:00",
+  "notes": "Staged contract fixture; no metric is promoted to LIVE until backed by a verified Stephanie model run receipt.",
+  "metrics": [
+    {
+      "id": "stephanie.ttft.p50",
+      "name": "Time to First Token (p50)",
+      "unit": "seconds",
+      "tier": "STAGED",
+      "value": null,
+      "measured_at": null,
+      "context": null,
+      "provenance_receipt_sha256": null
+    },
+    {
+      "id": "stephanie.e2e.p95",
+      "name": "End-to-End Response Latency (p95)",
+      "unit": "seconds",
+      "tier": "STAGED",
+      "value": null,
+      "measured_at": null,
+      "context": null,
+      "provenance_receipt_sha256": null
+    },
+    {
+      "id": "stephanie.throughput.tokens_per_s",
+      "name": "Output Token Throughput",
+      "unit": "tokens/s",
+      "tier": "STAGED",
+      "value": null,
+      "measured_at": null,
+      "context": null,
+      "provenance_receipt_sha256": null
+    },
+    {
+      "id": "stephanie.error_rate",
+      "name": "Request Error Rate",
+      "unit": "ratio",
+      "tier": "STAGED",
+      "value": null,
+      "measured_at": null,
+      "context": null,
+      "provenance_receipt_sha256": null
+    },
+    {
+      "id": "stephanie.cost.per_m_tokens",
+      "name": "Inference Cost per 1M Output Tokens",
+      "unit": "USD",
+      "tier": "STAGED",
+      "value": null,
+      "measured_at": null,
+      "context": null,
+      "provenance_receipt_sha256": null
+    }
+  ]
+}
