@@ -6,7 +6,7 @@
 | Reporting period | December 22–28, 2026 |
 | Report ID | WPR-2026-12-28 |
 | Prepared by | Haven't.ai Construction Operations Manager Sub-Agent |
-| Prepared at | December 28, 2026, 14:06 UTC |
+| Prepared at | December 28, 2026, 14:09 UTC (consolidated 14:09 UTC) |
 | Distribution | NoblePort Executive Team, Project Managers, Field Supervisors |
 | Report classification | Operational-control report with delivery-activity update and year-end control escalation |
 | Human review | Not reviewed or approved by a human as of this report |
@@ -565,7 +565,7 @@ Project Alpha's 99% record is now more than six months old. If the June 22 state
 | 14 | Supabase project access | Session connector `list_projects` | Only `nobleport-command` visible, status `INACTIVE`; revenue project not reachable | 2026-12-28 14:04 |
 | 15 | PR #7 addendum content | Branch diff against `main`; `gate_scorecard_2026-12-21.json` | 804 additions, 0 deletions; 0 of 7 gates on December 21; Essex lane REPORTED, 98 permits and 9 HIGH for Dec 17–20 | 2026-12-28 14:04 |
 | 16 | Reporting cadence and ages | Date arithmetic against report inventory | 13 reports in 2026; 9 of 12 intervals at 7 days; 4 consecutive on-time | 2026-12-28 14:06 |
-| 17 | CI run for this report | GitHub Actions on push of this report's commit | Recorded in Section 2.2 follow-up; see run list | 2026-12-28 (after push) |
+| 17 | CI run for this report | GitHub Actions on push of this report's commit | Run 52311705688 completed successfully (commit `3cb7138`, `push` event) | 2026-12-28 14:08 |
 
 ## Appendix B — Required weekly source pack
 
